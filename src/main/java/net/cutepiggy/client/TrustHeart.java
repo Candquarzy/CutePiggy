@@ -3,7 +3,6 @@ package net.cutepiggy.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -22,7 +21,7 @@ final class TrustHeart {
             var rows = new float[contents.height()];
             for (int y = 0; y < rows.length; y++) {
                 for (int x = 0; x < contents.width(); x++) {
-                    rows[y] += sprite.getPixelRGBA(0, x, y) >>> 24;
+                    rows[y] += contents.isTransparent(0, x, y) ? 0 : 1;
                 }
             }
             mask = new HeartMask(rows);
@@ -34,8 +33,8 @@ final class TrustHeart {
     static void render(float fill, float y, double distanceSq, PoseStack pose, MultiBufferSource buffers,
                        Quaternionf camera) {
         var atlas = Minecraft.getInstance().getGuiSprites();
-        var outline = atlas.getSprite(Gui.HeartType.CONTAINER.getSprite(false, false, false));
-        var full = atlas.getSprite(Gui.HeartType.NORMAL.getSprite(false, false, false));
+        var outline = atlas.getSprite(net.minecraft.resources.ResourceLocation.withDefaultNamespace("hud/heart/container"));
+        var full = atlas.getSprite(net.minecraft.resources.ResourceLocation.withDefaultNamespace("hud/heart/full"));
         float cut = measure(full).cut(fill);
         float size = Math.clamp((float)Math.sqrt(distanceSq) * .056F, .16F, .34F);
         pose.pushPose();

@@ -128,9 +128,10 @@ final class CompanionGoal extends Goal {
         var level = pig.level();
         var target = Vec3.atBottomCenterOf(pos);
         var box = pig.getBoundingBox().move(target.subtract(pig.position()));
+        int radius = (int)Math.ceil(.5D + pig.getBbWidth() * .5D);
         if (box.minY <= level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()
                 || !level.getWorldBorder().isWithinBounds(box)
-                || !level.isAreaLoaded(pos, (int)Math.ceil(.5D + pig.getBbWidth() * .5D))
+                || !level.hasChunksAt(pos.offset(-radius, 0, -radius), pos.offset(radius, 0, radius))
                 || !level.noCollision(pig, box) || level.containsAnyLiquid(box)
                 || !level.getEntities(pig, box, e -> e.isAlive() && !e.isSpectator()).isEmpty()) return false;
         // Check the whole footprint, including the edges of giant adults.

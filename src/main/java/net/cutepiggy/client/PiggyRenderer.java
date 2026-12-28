@@ -71,16 +71,16 @@ final class PiggyRenderer extends MobRenderer<CutePiggyEntity, PiggyModel> {
         }
         Motion motion = switch (pig.action()) {
             case NONE -> Motion.IDLE;
-            case WALLOW, MUD_ROLL -> VisualSettings.WALLOW.getAsBoolean() ? Motion.WALLOW : Motion.IDLE;
-            case PET -> VisualSettings.PET.getAsBoolean() ? Motion.PET : Motion.IDLE;
-            case HAPPY -> VisualSettings.HAPPY.getAsBoolean() ? Motion.HAPPY : Motion.IDLE;
-            case SHAKE -> VisualSettings.SHAKE.getAsBoolean() ? Motion.SHAKE : Motion.IDLE;
-            case SNIFF -> VisualSettings.SNIFF.getAsBoolean() ? Motion.SNIFF : Motion.IDLE;
-            case SIT, STAY, STAND -> VisualSettings.SIT.getAsBoolean() ? Motion.SIT : Motion.IDLE;
-            case DIG -> VisualSettings.DIG.getAsBoolean() ? Motion.DIG : Motion.IDLE;
-            case SLEEP_IN -> VisualSettings.SLEEP.getAsBoolean() ? Motion.SLEEP_IN : Motion.IDLE;
-            case SLEEP -> VisualSettings.SLEEP.getAsBoolean() ? Motion.SLEEP : Motion.IDLE;
-            case SLEEP_OUT -> VisualSettings.SLEEP.getAsBoolean() ? Motion.SLEEP_OUT : Motion.IDLE;
+            case WALLOW, MUD_ROLL -> VisualSettings.WALLOW ? Motion.WALLOW : Motion.IDLE;
+            case PET -> VisualSettings.PET ? Motion.PET : Motion.IDLE;
+            case HAPPY -> VisualSettings.HAPPY ? Motion.HAPPY : Motion.IDLE;
+            case SHAKE -> VisualSettings.SHAKE ? Motion.SHAKE : Motion.IDLE;
+            case SNIFF -> VisualSettings.SNIFF ? Motion.SNIFF : Motion.IDLE;
+            case SIT, STAY, STAND -> VisualSettings.SIT ? Motion.SIT : Motion.IDLE;
+            case DIG -> VisualSettings.DIG ? Motion.DIG : Motion.IDLE;
+            case SLEEP_IN -> VisualSettings.SLEEP ? Motion.SLEEP_IN : Motion.IDLE;
+            case SLEEP -> VisualSettings.SLEEP ? Motion.SLEEP : Motion.IDLE;
+            case SLEEP_OUT -> VisualSettings.SLEEP ? Motion.SLEEP_OUT : Motion.IDLE;
         };
         return new Frame(motion, elapsed);
     }

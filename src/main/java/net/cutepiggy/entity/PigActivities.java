@@ -26,11 +26,11 @@ final class PigActivities {
         this.pig = pig;
         routine = new PigRoutine(pig.getUUID().hashCode());
         companion = new CompanionGoal(pig);
-        pig.goalSelector.addGoal(2, companion);
+        pig.goals().addGoal(2, companion);
         // Float (0) and panic (1) always win. Rest yields to breeding, food and following.
-        pig.goalSelector.addGoal(2, social);
-        pig.goalSelector.addGoal(6, rest);
-        pig.goalSelector.addGoal(4, withFood);
+        pig.goals().addGoal(2, social);
+        pig.goals().addGoal(6, rest);
+        pig.goals().addGoal(4, withFood);
     }
 
     private boolean canPet() {
@@ -114,7 +114,7 @@ final class PigActivities {
     }
 
     private boolean followingFood() {
-        for (var goal : pig.goalSelector.getAvailableGoals()) {
+        for (var goal : pig.goals().getAvailableGoals()) {
             if (goal.isRunning() && goal.getGoal() instanceof TemptGoal) return true;
         }
         return false;

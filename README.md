@@ -1,27 +1,41 @@
-# Cute Piggy · 可爱猪
+# Cute Piggy · 可爱猪 Fabric 版
 
-<img src="src/main/resources/logo.png" alt="可爱猪" width="400">
+当前分支适用于 **Minecraft Java 26.4.1 单人世界**。基于[异星之尘的 CutePiggy](https://github.com/AeroliteDust/CutePiggy) 移植，保留独立生物、信任与驯服、骑乘、体型遗传、动画和自然生成。原版猪仍会生成。
 
-可爱猪（`cute_piggy`）是面向 Minecraft Java 26.1.2 的 NeoForge 模组。[CutePiggyEntity](src/main/java/net/cutepiggy/entity/CutePiggyEntity.java) 继承原版 `Pig`，并注册为独立的实体类型。
+| 游戏版本 | 分支 | 游戏 Java | Fabric Loader 最低版本 | 构建所用 Fabric API |
+| --- | --- | --- | --- | --- |
+| 26.4.1 | [26.4.1-fabric](https://github.com/Candquarzy/CutePiggy/tree/26.4.1-fabric) | 25 | 0.20.1 | 0.170.1+26.4.1 |
+| 26.1.2 | [26.1.2-fabric](https://github.com/Candquarzy/CutePiggy/tree/26.1.2-fabric) | 25 | 0.19.2 | 0.146.1+26.1.2 |
+| 1.21.1 | [1.21.1-fabric](https://github.com/Candquarzy/CutePiggy/tree/1.21.1-fabric) | 21 | 0.20.1 | 0.116.6+1.21.1 |
+| 1.20.1 | [1.20.1-fabric](https://github.com/Candquarzy/CutePiggy/tree/1.20.1-fabric) | 17 | 0.20.1 | 0.92.6+1.20.1 |
 
-本项目在程序开发过程中使用了 GPT 辅助。
+## 安装与玩法
 
-## 工作区结构
+在启动器中选择对应的 Fabric 实例，安装匹配的 Fabric API，把 `cute-piggy-0.1.0-fabric+26.4.1.jar` 放进该实例的 `mods` 文件夹并重启。每个实例只放匹配版本的一个 JAR。
 
-Java 源码位于 [net.cutepiggy](src/main/java/net/cutepiggy)，通用入口为 [CutePiggyMod](src/main/java/net/cutepiggy/CutePiggyMod.java)，客户端入口为 [PiggyClient](src/main/java/net/cutepiggy/client/PiggyClient.java)。
+模组由客户端加载，单人游戏的内置服务器处理实体和存档。请先备份重要世界，尤其在卸载、切换版本或更改模组组合前。未安装模组时打开世界可能导致自定义实体或物品丢失。此版本面向单人游戏，不支持在原版远程服务器上添加生物。
 
-- `entity/` 实现实体行为、驯服和骑乘，`network/` 负责同步信任进度。
-- `client/` 负责模型、渲染和动画播放，骨骼与动画数据见 [pig.json](src/main/resources/assets/cute_piggy/pig.json)。
-- `init/` 注册实体与物品，`configuration/` 定义配置项，`world/` 处理群系生成规则。
+- 创造模式搜索“可爱猪刷怪蛋”。启用作弊后也可以输入 `/summon cute_piggy:cute_piggy ~ ~ ~`。
+- 用猪猪印章右键原版猪可以转换它。流浪商人有机会出售印章。
+- 双手空着右键抚摸。喂胡萝卜可增加 10 点信任，金胡萝卜增加 20 点，金苹果增加 50 点。默认喂食增加信任的间隔为 3 秒，达到 100 点后驯服。
+- 驯服后潜行右键可切换坐下和跟随。
 
-[src/main/resources](src/main/resources) 下的 `assets/` 存放客户端资源，`data/` 存放生成规则、掉落表、交易和标签。
+## 配置
 
-## 构建与调试
+在实例目录手动创建 `config/cute_piggy.properties`，保存后重启游戏。同一实例中的单人世界共用配置。未填写的项目使用原版模组默认值。下列示例关闭睡眠动画，并调整喂食间隔和生成体型的相对权重。
 
-用 JDK 25 将仓库根目录作为 Gradle 工程导入。[gradle.properties](gradle.properties) 中的 `neo_version` 指定开发版本（26.1.2.130），`neo_min_version` 指定最低兼容版本（26.1.2.71）。
+```properties
+animation.sleep=false
+trust.feedCooldownSeconds=5
+weights.spawn=192,7,1
+```
 
-在项目根目录运行 `./gradlew build`（Windows 下用 `.\gradlew.bat build`），生成的 JAR 位于 `build/libs/`。将 `build` 换成 `runClient` 或 `runServer` 即可启动开发客户端或服务端。
+动画开关包括 sniff、shake、happy、sleep、dig、sit、wallow、pet 和 hearts。体型为 normal、large、giant，各自支持 healthBonus、speedFactor、extraPork 和 cooldownTicks，例如 `large.extraPork=3`。繁殖权重使用 `weights.normal_large` 等键，按体型从小到大排列，三个整数依次对应常规、大型和超大型。
+
+## 构建
+
+使用 JDK 25 运行 `.\gradlew.bat build` 或 `./gradlew build`。产物位于 `build/libs/`。每个分支独立构建。
 
 ## 许可
 
-代码采用 [MIT 许可](LICENSE-CODE.txt)。模型、贴图、动画等[美术资产](LICENSE-ASSETS.txt)由[异星之尘](https://www.mcmod.cn/author/26694.html)保留所有权利。
+程序代码遵循 [MIT](LICENSE-CODE.txt)。模型、贴图、动画和图标等[美术资产](LICENSE-ASSETS.txt)由异星之尘保留所有权利。使用或分发这些资产请联系原作者。项目开发使用了 AI 辅助。

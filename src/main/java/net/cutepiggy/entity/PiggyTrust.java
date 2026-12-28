@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.cutepiggy.configuration.BalanceSettings;
 import net.cutepiggy.network.TrustFill;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -17,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.event.EventHooks;
 
 /** Server-owned taming progress for one pig. The first completed bond ends the process. */
 final class PiggyTrust {
@@ -46,11 +45,6 @@ final class PiggyTrust {
         return !pig.isTamed() && now >= bonds.getOrDefault(id, EMPTY).readyAt();
     }
 
-    // Run the cancellable event before consuming an item or completing a petting bond.
-    boolean vetoed(Player player, int gain) {
-        return score(player.getUUID()) + gain >= MAX && EventHooks.onAnimalTame(pig, player);
-    }
-
     void fed(Player player, int gain, boolean heartsShown) {
         long now = pig.level().getGameTime();
         if (!ready(player.getUUID(), now)) return;
@@ -58,7 +52,7 @@ final class PiggyTrust {
     }
 
     void petted(Player player) {
-        if (pig.isTamed() || vetoed(player, PET_GAIN)) return;
+        if (pig.isTamed()) return;
         // Petting leaves the feeding deadline unchanged.
         long readyAt = bonds.getOrDefault(player.getUUID(), EMPTY).readyAt();
         add(player, PET_GAIN, readyAt, false);

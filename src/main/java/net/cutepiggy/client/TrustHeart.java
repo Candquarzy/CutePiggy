@@ -3,7 +3,6 @@ package net.cutepiggy.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -23,7 +22,7 @@ final class TrustHeart {
             var rows = new float[contents.height()];
             for (int y = 0; y < rows.length; y++) {
                 for (int x = 0; x < contents.width(); x++) {
-                    rows[y] += sprite.getPixelRGBA(0, x, y) >>> 24;
+                    rows[y] += contents.isTransparent(0, x, y) ? 0 : 1;
                 }
             }
             mask = new HeartMask(rows);
@@ -34,13 +33,13 @@ final class TrustHeart {
 
     static void submit(PiggyRenderer.State state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
         var atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI);
-        var outline = atlas.getSprite(Gui.HeartType.CONTAINER.getSprite(false, false, false));
-        var full = atlas.getSprite(Gui.HeartType.NORMAL.getSprite(false, false, false));
+        var outline = atlas.getSprite(net.minecraft.resources.Identifier.withDefaultNamespace("hud/heart/container"));
+        var full = atlas.getSprite(net.minecraft.resources.Identifier.withDefaultNamespace("hud/heart/full"));
         float cut = measure(full).cut(state.trust);
         float size = Math.clamp((float)Math.sqrt(state.distanceToCameraSq) * .056F, .16F, .34F);
         pose.pushPose();
         pose.translate(0, state.heartY, 0);
-        pose.mulPose(camera.orientation);
+        pose.mulPose(new org.joml.Matrix4f().rotation(camera.orientation));
         pose.scale(size, size, size);
         nodes.submitCustomGeometry(pose, RenderTypes.text(outline.atlasLocation()), (frame, vertices) -> {
             quad(frame, vertices, outline, 0F, 0F);

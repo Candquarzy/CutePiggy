@@ -52,7 +52,7 @@ final class PiggyStrollGoal extends WaterAvoidingRandomStrollGoal {
             // FollowParent (1.1), Tempt (1.2) and Panic (1.25) request a run.
             // Use the requested pace, independent of age, body size and configuration.
             if (!strolling && operation == Operation.MOVE_TO && speedModifier > 1D && mob.onGround()
-                    && !mob.isInFluidType() && !mob.isVehicle() && !mob.isPassenger()) {
+                    && !(mob.isInWater() || mob.isInLava()) && !mob.isVehicle() && !mob.isPassenger()) {
                 super.tick();
                 // Mob.setSpeed also writes the forward input. Restore that input so the
                 // horizontal acceleration gets the multiplier once, not squared.
@@ -63,7 +63,7 @@ final class PiggyStrollGoal extends WaterAvoidingRandomStrollGoal {
                 }
                 return;
             }
-            if (!strolling || operation != Operation.MOVE_TO || !mob.onGround() || mob.isInFluidType()
+            if (!strolling || operation != Operation.MOVE_TO || !mob.onGround() || (mob.isInWater() || mob.isInLava())
                     || mob.isVehicle() || mob.isLeashed() || mob.isOnFire() || mob.hurtTime > 0) {
                 super.tick();
                 return;

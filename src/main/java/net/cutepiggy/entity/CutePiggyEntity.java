@@ -2,7 +2,7 @@ package net.cutepiggy.entity;
 
 import java.util.Optional;
 import java.util.UUID;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.cutepiggy.configuration.BalanceSettings;
 import net.cutepiggy.configuration.PiggySize;
 import net.cutepiggy.configuration.VisualSettings;
@@ -226,7 +226,6 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
         boolean golden = goldenFood(stack);
         boolean ready = trust.ready(player.getUUID(), level().getGameTime());
         int gain = PiggyTrust.foodGain(stack);
-        if (ready && trust.vetoed(player, gain)) return InteractionResult.CONSUME;
 
         // Ordinary food still supports baby growth and breeding during the trust cooldown.
         // Gold is reserved for trust, and must never be spent when it cannot help.
@@ -276,7 +275,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
             super.handleEntityEvent(id);
             return;
         }
-        if (!level().isClientSide() || isInvisible() || !VisualSettings.HEARTS.get()) return;
+        if (!level().isClientSide() || isInvisible() || !VisualSettings.HEARTS) return;
         // Leave room for the fixed-size heart sprites, even on small piglets.
         double radius = getBbWidth() * .42 + .5;
         for (int i = 0; i < 4; i++) {
@@ -347,7 +346,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
 
     @Override
     public CutePiggyEntity getBreedOffspring(ServerLevel level, AgeableMob mate) {
-        var baby = ModEntities.CUTE_PIGGY.get().create(level);
+        var baby = ModEntities.CUTE_PIGGY.create(level);
         if (baby == null) return null;
         // The vanilla egg-on-adult path passes the very same parent twice.
         var odds = mate != this && mate instanceof CutePiggyEntity other
@@ -370,7 +369,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
 
     private void applyBreedingCooldown() {
         // Change the starting value once. Vanilla counts it down and saves the remaining Age.
-        int ticks = BalanceSettings.stats(getPiggySize()).cooldownTicks().get();
+        int ticks = BalanceSettings.stats(getPiggySize()).cooldownTicks();
         if (getAge() == PARENT_AGE_AFTER_BREEDING || ticks > getAge()) setAge(ticks);
     }
 
@@ -386,7 +385,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
     }
 
     private void applyHealth() {
-        int bonus = BalanceSettings.stats(getPiggySize()).healthBonus().get();
+        int bonus = BalanceSettings.stats(getPiggySize()).healthBonus();
         // Do not reduce a giant's 60 HP or a higher configured maximum on taming.
         if (isTamed()) bonus = Math.max(30, bonus);
         modifier(Attributes.MAX_HEALTH, SIZE_HEALTH, bonus, AttributeModifier.Operation.ADDITION);
@@ -397,7 +396,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
         var stats = BalanceSettings.stats(size);
         applyHealth();
         // Legacy saves retain their base attribute. Replace the same transient modifier on load.
-        modifier(Attributes.MOVEMENT_SPEED, SIZE_SPEED, PiggySize.GROUND_FACTOR * stats.speedFactor().get() - 1D,
+        modifier(Attributes.MOVEMENT_SPEED, SIZE_SPEED, PiggySize.GROUND_FACTOR * stats.speedFactor() - 1D,
                 AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
 
@@ -422,7 +421,8 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
                 return;
             }
         }
-        super.thunderHit(level, bolt);
+        setSecondsOnFire(8);
+        hurt(damageSources().lightningBolt(), 5F);
     }
 
     private void modifier(Attribute type, UUID id, double amount, AttributeModifier.Operation op) {
@@ -433,7 +433,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
     }
 
     int extraPork() {
-        return isBaby() ? 0 : BalanceSettings.stats(getPiggySize()).extraPork().get();
+        return isBaby() ? 0 : BalanceSettings.stats(getPiggySize()).extraPork();
     }
 
     @Override
@@ -466,5 +466,18 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
         // Restore the actual saved value only after rebuilding transient modifiers.
         float health = input.contains("Health", Tag.TAG_ANY_NUMERIC) ? input.getFloat("Health") : getMaxHealth();
         setHealth(Float.isFinite(health) ? health : getMaxHealth());
+    }
+
+    net.minecraft.world.entity.ai.goal.GoalSelector goals() { return goalSelector; }
+
+    private boolean porkAdjusted;
+
+    @Override
+    public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(ItemStack stack, float offset) {
+        if (isDeadOrDying() && !porkAdjusted && (stack.is(Items.PORKCHOP) || stack.is(Items.COOKED_PORKCHOP))) {
+            stack.grow(Math.min(extraPork(), Math.max(0, stack.getMaxStackSize() - stack.getCount())));
+            porkAdjusted = true;
+        }
+        return super.spawnAtLocation(stack, offset);
     }
 }

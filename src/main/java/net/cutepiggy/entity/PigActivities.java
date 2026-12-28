@@ -26,16 +26,16 @@ final class PigActivities {
         this.pig = pig;
         routine = new PigRoutine(pig.getUUID().hashCode());
         companion = new CompanionGoal(pig);
-        pig.goalSelector.addGoal(2, companion);
+        pig.goals().addGoal(2, companion);
         // Float (0) and panic (1) always win. Rest yields to breeding, food and following.
-        pig.goalSelector.addGoal(2, social);
-        pig.goalSelector.addGoal(6, rest);
-        pig.goalSelector.addGoal(4, withFood);
+        pig.goals().addGoal(2, social);
+        pig.goals().addGoal(6, rest);
+        pig.goals().addGoal(4, withFood);
     }
 
     private boolean canPet() {
         return !companion.running() && !pig.orderedToSit() && pig.isAlive() && !pig.isNoAi() && !pig.isNoGravity() && pig.onGround()
-                && !pig.isInFluidType() && !pig.isOnFire() && pig.hurtTime == 0
+                && !(pig.isInWater() || pig.isInLava()) && !pig.isOnFire() && pig.hurtTime == 0
                 && !pig.isVehicle() && !pig.isPassenger() && !pig.isSaddled()
                 && !pig.isLeashed() && pig.getTarget() == null;
     }
@@ -67,7 +67,7 @@ final class PigActivities {
             return;
         }
         int now = pig.tickCount;
-        if (now < happyUntil && pig.hurtTime == 0 && !pig.isInFluidType()
+        if (now < happyUntil && pig.hurtTime == 0 && !(pig.isInWater() || pig.isInLava())
                 && !pig.isVehicle() && !pig.isPassenger() && !pig.isSaddled()) return;
         happyUntil = 0;
         boolean safe = safe();
@@ -114,7 +114,7 @@ final class PigActivities {
     }
 
     private boolean followingFood() {
-        for (var goal : pig.goalSelector.getAvailableGoals()) {
+        for (var goal : pig.goals().getAvailableGoals()) {
             if (goal.isRunning() && goal.getGoal() instanceof TemptGoal) return true;
         }
         return false;

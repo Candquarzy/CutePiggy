@@ -39,7 +39,7 @@ final class CompanionGoal extends Goal {
     }
 
     private boolean restHere() {
-        return pig.onGround() && !pig.isInFluidType()
+        return pig.onGround() && !(pig.isInWater() || pig.isInLava())
                 && (pig.orderedToSit() || (pig.level().isNight() && !pig.isInLove()));
     }
 
@@ -55,7 +55,7 @@ final class CompanionGoal extends Goal {
     }
 
     @Override public boolean canContinueToUse() {
-        return canUse() || available() && resting() && pig.onGround() && !pig.isInFluidType();
+        return canUse() || available() && resting() && pig.onGround() && !(pig.isInWater() || pig.isInLava());
     }
 
     @Override public boolean requiresUpdateEveryTick() { return true; }

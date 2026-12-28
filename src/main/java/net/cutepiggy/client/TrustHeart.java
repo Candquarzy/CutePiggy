@@ -14,7 +14,7 @@ import org.joml.Quaternionf;
 
 /** In 1.20.1 both heart sprites are in the vanilla 256-unit GUI texture. */
 final class TrustHeart {
-    private static final ResourceLocation ICONS = ResourceLocation.withDefaultNamespace("textures/gui/icons.png");
+    private static final ResourceLocation ICONS = new ResourceLocation("textures/gui/icons.png");
     private static final int OUTLINE = 16, FULL = 52, SIDE = 9;
     private static HeartMask mask;
 

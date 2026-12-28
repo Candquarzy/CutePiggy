@@ -18,7 +18,7 @@ final class PiggyRenderer extends MobRenderer<CutePiggyEntity, PiggyModel> {
     static final ModelLayerLocation SADDLE = new ModelLayerLocation(CutePiggyMod.id("cute_piggy"), "saddle");
     private static final ResourceLocation SKIN = CutePiggyMod.id("textures/entity/cute_piggy.png");
     private static final ResourceLocation SADDLE_SKIN =
-            ResourceLocation.withDefaultNamespace("textures/entity/pig/pig_saddle.png");
+            new ResourceLocation("textures/entity/pig/pig_saddle.png");
 
     PiggyRenderer(EntityRendererProvider.Context context) {
         super(context, new PiggyModel(context.bakeLayer(BODY), false), 0.65F);
@@ -70,16 +70,16 @@ final class PiggyRenderer extends MobRenderer<CutePiggyEntity, PiggyModel> {
         }
         Motion motion = switch (pig.action()) {
             case NONE -> Motion.IDLE;
-            case WALLOW, MUD_ROLL -> VisualSettings.WALLOW.get() ? Motion.WALLOW : Motion.IDLE;
-            case PET -> VisualSettings.PET.get() ? Motion.PET : Motion.IDLE;
-            case HAPPY -> VisualSettings.HAPPY.get() ? Motion.HAPPY : Motion.IDLE;
-            case SHAKE -> VisualSettings.SHAKE.get() ? Motion.SHAKE : Motion.IDLE;
-            case SNIFF -> VisualSettings.SNIFF.get() ? Motion.SNIFF : Motion.IDLE;
-            case SIT, STAY, STAND -> VisualSettings.SIT.get() ? Motion.SIT : Motion.IDLE;
-            case DIG -> VisualSettings.DIG.get() ? Motion.DIG : Motion.IDLE;
-            case SLEEP_IN -> VisualSettings.SLEEP.get() ? Motion.SLEEP_IN : Motion.IDLE;
-            case SLEEP -> VisualSettings.SLEEP.get() ? Motion.SLEEP : Motion.IDLE;
-            case SLEEP_OUT -> VisualSettings.SLEEP.get() ? Motion.SLEEP_OUT : Motion.IDLE;
+            case WALLOW, MUD_ROLL -> VisualSettings.WALLOW ? Motion.WALLOW : Motion.IDLE;
+            case PET -> VisualSettings.PET ? Motion.PET : Motion.IDLE;
+            case HAPPY -> VisualSettings.HAPPY ? Motion.HAPPY : Motion.IDLE;
+            case SHAKE -> VisualSettings.SHAKE ? Motion.SHAKE : Motion.IDLE;
+            case SNIFF -> VisualSettings.SNIFF ? Motion.SNIFF : Motion.IDLE;
+            case SIT, STAY, STAND -> VisualSettings.SIT ? Motion.SIT : Motion.IDLE;
+            case DIG -> VisualSettings.DIG ? Motion.DIG : Motion.IDLE;
+            case SLEEP_IN -> VisualSettings.SLEEP ? Motion.SLEEP_IN : Motion.IDLE;
+            case SLEEP -> VisualSettings.SLEEP ? Motion.SLEEP : Motion.IDLE;
+            case SLEEP_OUT -> VisualSettings.SLEEP ? Motion.SLEEP_OUT : Motion.IDLE;
         };
         return new Frame(motion, elapsed);
     }

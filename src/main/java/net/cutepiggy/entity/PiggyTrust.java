@@ -18,7 +18,6 @@ import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.event.ForgeEventFactory;
 
 /** Server-owned taming progress for one pig. The first completed bond ends the process. */
 final class PiggyTrust {
@@ -47,11 +46,6 @@ final class PiggyTrust {
         return !pig.isTamed() && now >= bonds.getOrDefault(id, EMPTY).readyAt();
     }
 
-    // Run the cancellable event before consuming an item or completing a petting bond.
-    boolean vetoed(Player player, int gain) {
-        return score(player.getUUID()) + gain >= MAX && ForgeEventFactory.onAnimalTame(pig, player);
-    }
-
     void fed(Player player, int gain, boolean heartsShown) {
         long now = pig.level().getGameTime();
         if (!ready(player.getUUID(), now)) return;
@@ -59,7 +53,7 @@ final class PiggyTrust {
     }
 
     void petted(Player player) {
-        if (pig.isTamed() || vetoed(player, PET_GAIN)) return;
+        if (pig.isTamed()) return;
         // Petting leaves the feeding deadline unchanged.
         long readyAt = bonds.getOrDefault(player.getUUID(), EMPTY).readyAt();
         add(player, PET_GAIN, readyAt, false);

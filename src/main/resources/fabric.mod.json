@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cute_piggy",
-  "version": "0.1.0-fabric+26.4.1",
+  "version": "0.2.0-fabric+26.4.1",
   "name": "Cute Piggy (Fabric)",
   "authors": ["异星之尘", "Candquarzy (Fabric port)"],
   "license": "See LICENSE-CODE.txt and LICENSE-ASSETS.txt",
@@ -9,9 +9,11 @@
   "environment": "client",
   "entrypoints": {
     "main": ["net.cutepiggy.CutePiggyMod"],
-    "client": ["net.cutepiggy.client.PiggyClient"]
+    "client": ["net.cutepiggy.client.PiggyClient"],
+    "modmenu": ["net.cutepiggy.client.PiggyMenu"]
   },
   "mixins": ["cute_piggy.mixins.json"],
+  "suggests": {"modmenu": "*", "cloth-config": "*"},
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "26.4.1",

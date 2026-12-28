@@ -59,5 +59,10 @@
   "cute_piggy.configuration.trust": "Taming",
   "cute_piggy.configuration.trust.tooltip": "Set how often feeding can earn trust.",
   "cute_piggy.configuration.feedCooldownSeconds": "Trust cooldown (seconds)",
-  "cute_piggy.configuration.feedCooldownSeconds.tooltip": "Time between trust gains for one player and one pig, shared by all foods."
+  "cute_piggy.configuration.feedCooldownSeconds.tooltip": "Time between trust gains for one player and one pig, shared by all foods.",
+  "cute_piggy.configuration.defaults": "Defaults for worlds without a configuration. Open an existing world to edit its settings.",
+  "cute_piggy.configuration.world": "Editing this world. Save and reopen the world to apply changes.",
+  "cute_piggy.configuration.invalidWeights": "Enter three comma-separated integers between 0 and 1000000.",
+  "cute_piggy.configuration.allowOccupiedOffhand": "Pet with an occupied offhand",
+  "cute_piggy.configuration.allowOccupiedOffhand.tooltip": "On by default. Keep the main hand empty. Food, saddles, shears, leads, name tags and spawn eggs take priority."
 }

@@ -17,9 +17,12 @@ public final class PiggySpawns {
                 if (entry.value().type() == ModEntities.CUTE_PIGGY) return;
                 if (entry.value().type() == EntityType.PIG) weight += entry.weight();
             }
-            float ratio = selection.getBiomeKey().equals(Biomes.CHERRY_GROVE) ? 2F : .2F;
+            var rules = SpawnRules.current();
+            int percent = selection.getBiomeKey().equals(Biomes.CHERRY_GROVE) ? rules.cherry() : rules.normal();
+            if (percent == 0) return;
+            float ratio = percent / 100F;
             if (weight > 0) context.getMobSpawnSettings().addSpawn(MobCategory.CREATURE,
-                    new SpawnerData(ModEntities.CUTE_PIGGY, 1, 2), Math.max(1, Math.round(weight * ratio)));
+                    new SpawnerData(ModEntities.CUTE_PIGGY, rules.min(), rules.max()), Math.max(1, Math.round(weight * ratio)));
         });
     }
 }

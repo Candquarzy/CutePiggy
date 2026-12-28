@@ -5,7 +5,7 @@ import java.util.UUID;
 import net.cutepiggy.CutePiggyMod;
 import net.cutepiggy.configuration.BalanceSettings;
 import net.cutepiggy.configuration.PiggySize;
-import net.cutepiggy.configuration.VisualSettings;
+import net.cutepiggy.configuration.Settings;
 import net.cutepiggy.init.ModEntities;
 import net.cutepiggy.network.TrustFill;
 import net.minecraft.core.Holder;
@@ -242,6 +242,15 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
         return result;
     }
 
+    private boolean allowsPetting(ItemStack offhand) {
+        if (offhand.isEmpty()) return true;
+        // Leave the offhand free to feed, equip, leash, name or spawn a piglet.
+        return Settings.allowOccupiedOffhand() && !isFood(offhand)
+                && !offhand.is(Items.SADDLE) && !offhand.is(Items.SHEARS)
+                && !offhand.is(Items.LEAD) && !offhand.is(Items.NAME_TAG)
+                && !(offhand.getItem() instanceof net.minecraft.world.item.SpawnEggItem);
+    }
+
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand == InteractionHand.MAIN_HAND && player.isSecondaryUseActive()
@@ -263,7 +272,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
         }
         InteractionResult result = super.mobInteract(player, hand);
         if (result != InteractionResult.PASS || hand != InteractionHand.MAIN_HAND
-                || !player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()
+                || !player.getMainHandItem().isEmpty() || !allowsPetting(player.getOffhandItem())
                 || player.isSecondaryUseActive() || player.isPassenger() || player.isSpectator()
                 || !player.isAlive() || !player.hasLineOfSight(this)) return result;
         return activities != null && activities.touch(player) ? InteractionResult.SUCCESS : result;
@@ -275,7 +284,7 @@ public final class CutePiggyEntity extends Pig implements OwnableEntity {
             super.handleEntityEvent(id);
             return;
         }
-        if (!level().isClientSide() || isInvisible() || !VisualSettings.HEARTS) return;
+        if (!level().isClientSide() || isInvisible() || !Settings.enabled("hearts")) return;
         // Leave room for the fixed-size heart sprites, even on small piglets.
         double radius = getBbWidth() * .42 + .5;
         for (int i = 0; i < 4; i++) {

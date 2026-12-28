@@ -1,32 +1,23 @@
 package net.cutepiggy.client;
 
-import net.cutepiggy.CutePiggyMod;
-import net.cutepiggy.configuration.VisualSettings;
+import net.cutepiggy.entity.CutePiggyEntity;
 import net.cutepiggy.init.ModEntities;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.cutepiggy.network.TrustFill;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
-@Mod(value = CutePiggyMod.ID, dist = Dist.CLIENT)
-public final class PiggyClient {
-    public PiggyClient(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, VisualSettings.SPEC);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modBus.addListener(PiggyClient::layers);
-        modBus.addListener(PiggyClient::renderers);
-    }
-
-    private static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(PiggyRenderer.BODY, () -> PiggyModel.layer(false));
-        event.registerLayerDefinition(PiggyRenderer.SADDLE, () -> PiggyModel.layer(true));
-    }
-
-    private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.CUTE_PIGGY.get(), PiggyRenderer::new);
+public final class PiggyClient implements ClientModInitializer {
+    @Override public void onInitializeClient() {
+        ModelLayerRegistry.registerModelLayer(PiggyRenderer.BODY, () -> PiggyModel.layer(false));
+        ModelLayerRegistry.registerModelLayer(PiggyRenderer.SADDLE, () -> PiggyModel.layer(true));
+        EntityRendererProvider<CutePiggyEntity> renderer = PiggyRenderer::new;
+        EntityRendererRegistry.register(ModEntities.CUTE_PIGGY, renderer);
+        ClientPlayNetworking.registerGlobalReceiver(TrustFill.TYPE, (data, context) -> {
+            if (context.player().level().getEntity(data.entity()) instanceof CutePiggyEntity pig)
+                pig.setTrustFill(data.percent());
+        });
     }
 }

@@ -2,7 +2,7 @@ package net.cutepiggy.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.cutepiggy.CutePiggyMod;
-import net.cutepiggy.configuration.VisualSettings;
+import net.cutepiggy.configuration.Settings;
 import net.cutepiggy.entity.CutePiggyEntity;
 import net.cutepiggy.entity.PigAction;
 import net.minecraft.client.Minecraft;
@@ -70,16 +70,16 @@ final class PiggyRenderer extends MobRenderer<CutePiggyEntity, PiggyModel> {
         }
         Motion motion = switch (pig.action()) {
             case NONE -> Motion.IDLE;
-            case WALLOW, MUD_ROLL -> VisualSettings.WALLOW ? Motion.WALLOW : Motion.IDLE;
-            case PET -> VisualSettings.PET ? Motion.PET : Motion.IDLE;
-            case HAPPY -> VisualSettings.HAPPY ? Motion.HAPPY : Motion.IDLE;
-            case SHAKE -> VisualSettings.SHAKE ? Motion.SHAKE : Motion.IDLE;
-            case SNIFF -> VisualSettings.SNIFF ? Motion.SNIFF : Motion.IDLE;
-            case SIT, STAY, STAND -> VisualSettings.SIT ? Motion.SIT : Motion.IDLE;
-            case DIG -> VisualSettings.DIG ? Motion.DIG : Motion.IDLE;
-            case SLEEP_IN -> VisualSettings.SLEEP ? Motion.SLEEP_IN : Motion.IDLE;
-            case SLEEP -> VisualSettings.SLEEP ? Motion.SLEEP : Motion.IDLE;
-            case SLEEP_OUT -> VisualSettings.SLEEP ? Motion.SLEEP_OUT : Motion.IDLE;
+            case WALLOW, MUD_ROLL -> Settings.enabled("wallow") ? Motion.WALLOW : Motion.IDLE;
+            case PET -> Settings.enabled("pet") ? Motion.PET : Motion.IDLE;
+            case HAPPY -> Settings.enabled("happy") ? Motion.HAPPY : Motion.IDLE;
+            case SHAKE -> Settings.enabled("shake") ? Motion.SHAKE : Motion.IDLE;
+            case SNIFF -> Settings.enabled("sniff") ? Motion.SNIFF : Motion.IDLE;
+            case SIT, STAY, STAND -> Settings.enabled("sit") ? Motion.SIT : Motion.IDLE;
+            case DIG -> Settings.enabled("dig") ? Motion.DIG : Motion.IDLE;
+            case SLEEP_IN -> Settings.enabled("sleep") ? Motion.SLEEP_IN : Motion.IDLE;
+            case SLEEP -> Settings.enabled("sleep") ? Motion.SLEEP : Motion.IDLE;
+            case SLEEP_OUT -> Settings.enabled("sleep") ? Motion.SLEEP_OUT : Motion.IDLE;
         };
         return new Frame(motion, elapsed);
     }

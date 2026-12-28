@@ -58,5 +58,10 @@
   "cute_piggy.configuration.trust": "驯服",
   "cute_piggy.configuration.trust.tooltip": "调整通过喂食培养信任的间隔。",
   "cute_piggy.configuration.feedCooldownSeconds": "喂食增加信任的冷却（秒）",
-  "cute_piggy.configuration.feedCooldownSeconds.tooltip": "同一玩家给同一只猪喂食增加信任的最短间隔。所有食物共用冷却。"
+  "cute_piggy.configuration.feedCooldownSeconds.tooltip": "同一玩家给同一只猪喂食增加信任的最短间隔。所有食物共用冷却。",
+  "cute_piggy.configuration.defaults": "以下设置用于尚未生成配置的新旧存档。已配置的世界请进入后单独修改。",
+  "cute_piggy.configuration.world": "正在编辑当前世界。保存后退出并重新进入世界生效。",
+  "cute_piggy.configuration.invalidWeights": "请输入三个以英文逗号分隔的整数，每项范围为 0 到 1000000。",
+  "cute_piggy.configuration.allowOccupiedOffhand": "允许副手持物时抚摸",
+  "cute_piggy.configuration.allowOccupiedOffhand.tooltip": "默认开启，主手仍需空着。副手的猪食、鞍、剪刀、拴绳、命名牌和刷怪蛋会优先使用。"
 }

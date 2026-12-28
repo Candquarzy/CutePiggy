@@ -2,5 +2,5 @@
   "required": true,
   "package": "net.cutepiggy.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["SpawnInvoker"]
+  "mixins": ["SpawnInvoker", "ServerPacksMixin"]
 }

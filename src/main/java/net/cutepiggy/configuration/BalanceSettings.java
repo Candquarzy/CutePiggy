@@ -10,14 +10,14 @@ public final class BalanceSettings {
     public static Stats stats(float size) {
         var tier = PiggySize.tier(size);
         String prefix = tier.name().toLowerCase(Locale.ROOT) + ".";
-        return new Stats((int) Settings.number(prefix + "healthBonus", tier.bonusHealth, 0, 1014),
-                Settings.number(prefix + "speedFactor", tier.speedFactor, .1, 4),
-                (int) Settings.number(prefix + "extraPork", tier.extraPork, 0, 63),
-                (int) Settings.number(prefix + "cooldownTicks", tier.breedingCooldownTicks(6000), 1, 1728000));
+        return new Stats((int) Settings.number(prefix + "healthBonus"),
+                Settings.number(prefix + "speedFactor"),
+                (int) Settings.number(prefix + "extraPork"),
+                (int) Settings.number(prefix + "cooldownTicks"));
     }
 
     public static long feedCooldownTicks() {
-        return (long) Settings.number("trust.feedCooldownSeconds", 3, 1, 3600) * 20L;
+        return (long) Settings.number("trust.feedCooldownSeconds") * 20L;
     }
 
     public static Odds spawn() { return Settings.weights("spawn", PiggySize.SPAWN); }

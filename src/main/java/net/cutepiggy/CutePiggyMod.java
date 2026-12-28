@@ -1,5 +1,6 @@
 package net.cutepiggy;
 
+import net.cutepiggy.configuration.Settings;
 import net.cutepiggy.entity.PiggyEvents;
 import net.cutepiggy.init.ModEntities;
 import net.cutepiggy.init.ModItems;
@@ -11,6 +12,7 @@ public final class CutePiggyMod implements ModInitializer {
     public static final String ID = "cute_piggy";
 
     @Override public void onInitialize() {
+        Settings.register();
         ModEntities.register();
         ModItems.register();
         PiggySpawns.register();
